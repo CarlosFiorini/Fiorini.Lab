@@ -1,0 +1,9 @@
+{
+    "project":  "Fiorini.Lab",
+    "version":  "0.8",
+    "major":  0,
+    "minor":  8,
+    "mainFile":  "FioriniLab - Site v0.8.html",
+    "updatedAt":  "2026-12-14T04:16:44-03:00",
+    "notes":  "Boxes expansivos apenas horizontais no desktop e novo palco interativo 1 destaque + grid 2x2 no Portfolio"
+}

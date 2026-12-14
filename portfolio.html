@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="version" content="0.8" />
+  <title>Portfólio — Fiorini.Lab | Marcas, Embalagens & Arte Digital</title>
+  <meta name="description" content="Explore os cases reais desenvolvidos pela Fiorini.Lab: ChocoBros, Olimpo, Débora Sant'Ana, FastCook e marca autoral." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='52' height='52' fill='%23D9FF00'/%3E%3Crect x='2' y='2' width='52' height='52' fill='%231B3BF5'/%3E%3Ctext x='28' y='40' text-anchor='middle' fill='%23FFFFFF' font-family='Arial Black,sans-serif' font-weight='900' font-size='30'%3EF.%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>(function(){try{var t=localStorage.getItem('fiorini_theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link" aria-label="Fiorini.Lab — Início">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 126" role="img" aria-label="Fiorini.Lab">
+          <rect x="26" y="26" width="80" height="80" fill="#D9FF00"/>
+          <rect x="20" y="20" width="80" height="80" fill="#1B3BF5"/>
+          <text x="61" y="75.8" text-anchor="middle" fill="#FFFFFF" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="-2">F.</text>
+          <text x="116" y="45" fill="#FFFFFF" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="35" textLength="184" lengthAdjust="spacing">FIORINI</text>
+          <rect x="117.4" y="59.4" width="181.2" height="39.2" fill="none" stroke="#D9FF00" stroke-width="2.8"/>
+          <text x="208" y="87.6" text-anchor="middle" fill="#D9FF00" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="24" letter-spacing="2">.LAB</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./index.html">Início</a>
+        <a href="./portfolio.html" class="active" aria-current="page">Portfólio</a>
+        <a href="./servicos.html">Serviços</a>
+        <a href="./quem-sou.html">Quem Sou</a>
+        <a href="./contato.html">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" class="theme-toggle-btn" aria-label="Alternar tema">☾ ESCURO</button>
+        <a href="./contato.html" class="btn btn-volt header-cta">Orçamento →</a>
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer">MENU</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="./index.html" onclick="closeMobileMenu()">Início</a>
+      <a href="./portfolio.html" class="active" onclick="closeMobileMenu()">Portfólio</a>
+      <a href="./servicos.html" onclick="closeMobileMenu()">Serviços & Processos</a>
+      <a href="./quem-sou.html" onclick="closeMobileMenu()">Quem Sou</a>
+      <a href="./contato.html" onclick="closeMobileMenu()">Contato & Briefing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero page-hero-compact bg-grid-royal">
+      <div class="container page-hero-compact-inner">
+        <div>
+          <div class="breadcrumb">
+            <a href="./index.html">Início</a>
+            <span>/</span>
+            <span style="color:#D9FF00;">Portfólio</span>
+          </div>
+          <h1 class="page-hero-title font-display">Portfólio de Marcas</h1>
+          <p class="page-hero-lead">
+            Todas as 5 marcas na tela: passe o mouse sobre qualquer projeto do grid 2×2 ao lado para colocá-lo em destaque completo ou clique para abrir o case.
+          </p>
+        </div>
+        <div class="page-hero-meta">
+          <span class="hero-metric-chip"><strong>05</strong> CASES NA TELA</span>
+          <span class="hero-metric-chip">DESTAQUE + 2×2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtros e Palco Interativo -->
+    <section class="section portfolio-section">
+      <div class="container">
+        <div class="filter-row">
+          <div id="filterBar" class="filter-bar" role="group" aria-label="Filtrar projetos por categoria"></div>
+          <span id="projectsCount" class="font-mono text-xs font-bold" style="color:var(--text-muted);"></span>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Faixa CTA -->
+    <section class="cta-band bg-grid-royal">
+      <div class="container cta-band-inner">
+        <div>
+          <span class="street-tag" style="margin-bottom:10px;">Próximo Case: Sua Marca</span>
+          <h2 class="section-title font-display" style="color:#FFFFFF;">Gostou do nível de entrega?</h2>
+          <p style="margin:8px 0 0;color:rgba(255,255,255,0.92);max-width:56ch;">
+            Veja como funciona cada pacote de serviço ou envie agora mesmo o briefing do seu projeto.
+          </p>
+        </div>
+        <div class="hero-cta-row">
+          <a href="./contato.html" class="btn btn-volt">Solicitar Orçamento →</a>
+          <a href="./servicos.html" class="btn btn-outline-light">Ver Serviços & Processos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div style="width:132px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 126" role="img" aria-label="Fiorini.Lab">
+            <rect x="26" y="26" width="80" height="80" fill="#D9FF00"/>
+            <rect x="20" y="20" width="80" height="80" fill="#1B3BF5"/>
+            <text x="61" y="75.8" text-anchor="middle" fill="#FFFFFF" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="-2">F.</text>
+            <text x="116" y="45" fill="#FFFFFF" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="35" textLength="184" lengthAdjust="spacing">FIORINI</text>
+            <rect x="117.4" y="59.4" width="181.2" height="39.2" fill="none" stroke="#D9FF00" stroke-width="2.8"/>
+            <text x="208" y="87.6" text-anchor="middle" fill="#D9FF00" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="24" letter-spacing="2">.LAB</text>
+          </svg>
+        </div>
+        <span class="font-mono text-xs">© 2026 FioriniLab.Art · Criando marcas que deixam marca. · v0.8</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="./index.html">Início</a>
+        <a href="./portfolio.html">Portfólio</a>
+        <a href="./servicos.html">Serviços</a>
+        <a href="./quem-sou.html">Quem Sou</a>
+        <a href="./contato.html">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" class="font-mono text-xs font-bold" style="color:var(--text-eyebrow);"></span>
+          <h3 id="modalTitle" style="margin:2px 0 0;font-size:1.15rem;font-weight:800;"></h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()">FECHAR [ESC]</button>
+      </div>
+      <div id="modalBody" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
