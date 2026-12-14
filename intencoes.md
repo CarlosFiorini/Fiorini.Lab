@@ -7,4 +7,4 @@
 7. Ajustar comportamento dos botões
 8. Animação dos boxes ao descer pela pagina.
 9. Reestruturar arquitetura do site(Paginas diferentes para cada coisa)
-10. backEnd FUNCIONAL
+10. backEnd FUNCIONAL.
